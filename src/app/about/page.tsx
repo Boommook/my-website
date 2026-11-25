@@ -15,18 +15,20 @@ const Route: FC = () => {
             <div className="flex justify-center items-center flex-col md:flex-row mx-10 md:mx-30 gap-2 md:gap-8">
                 <img src={withBasePath("/images/cole_portrait.jpg")} alt="Cole Image" className="my-6 md:my-10 w-75 rounded-2xl border-4 border-cyan"/>
                 <RevealText className="mb-4 md:mb-0 w-full min-w-0 text-dark-turquoise" delay={0.15}>
-                  Hello! I am Nicholas &quot;Cole&quot; Bennett!
-                  <br /><br />
-                  I am a student at Worcester Polytechnic Insitute studying Computer Science and Interactive Media and Game Design. My dream is to work in the game development industry utilizing both of my majors.
-                  <br /><br />
-                  Last summer, I interned at NeuroSync, a neurotech startup, as a Web Design Associate.
-                  In this role, I developed responsive websites for NeuroSync and the Every Great Reason Foundation, while working closely with the CEO to implement his visions for the websites.
-                  <br /><br />
-                  I have created this website as an online portfolio to showcase my projects and share important details about me for potential employers. If you are interested in further details regarding my work experience and academics, I suggest you take a look at my resume!
-                  <br /><br />
-                  In my free time I enjoy playing ultimate frisbee, playing and creating videogames, brewing mead, working out, and more.
-                  <br /><br />
-                  If you have any further questions, feel free to reach out!
+                    Hello! I am Nicholas &quot;Cole&quot; Bennett!
+                    <br /><br />
+                    I am a senior at Worcester Polytechnic Institute pursuing a double major in Computer Science and Interactive Media & Game Development, with plans to complete my master's degree in Computer Science in 2028.
+                    <br /><br />
+                    I am particularly interested in computer graphics, human-computer interaction, software engineering, and artificial intelligence. I enjoy exploring the intersection of technology and design, whether through developing interactive applications, programming visual effects, or creating immersive experiences.
+                    <br /><br />
+                    I am currently conducting research for my senior capstone project in collaboration with YouTube, investigating the performance and implementation of shader-driven visual effects on mobile devices.
+                    <br /><br />
+                    Previously, I worked as a Software Engineer Intern at Black-I Robotics and a Web Design Associate at NeuroSync, gaining professional experience in robotics software, full-stack development, and user interface design.
+                    <br /><br />
+                    Outside of programming, I enjoy playing ultimate frisbee, playing and creating video games, brewing mead, and working out. I also serve as a captain of WPI's Men's Ultimate Frisbee team and as an Events Coordinator for Upsilon Pi Epsilon.
+                    <br /><br />
+                    Feel free to explore my projects or reach out if you'd like to learn more about my work!
+                    
                 </RevealText>
             </div>
             <div className="flex flex-col justify-center items-center !bg-gray/5 gap-4 py-4 pb-8 ">
@@ -80,6 +82,20 @@ const Route: FC = () => {
                     <h1 className="mt-6 mb-4 text-gray">Experience</h1>
                     <hr className="border-cyan border-3 mb-8 w-60 rounded-2xl mx-auto"/>
                     <div className="flex flex-col justify-center items-center gap-4">
+                    <ExperienceCard
+                        company="YouTube-Sponsored Research - WPI MQP"
+                        position="Undergraduate Researcher"
+                        location="Worcester, MA"
+                        duration="August 2026 - Present"
+                        responsibilities={[
+                            "Investigating shader-driven UI effects and their performance on mobile devices in collaboration with YouTube's Design System Foundations team.",
+                            "Developing Android rendering implementations and benchmarks using AGSL and OpenGL ES.",
+                            "Evaluating shader reuse, GPU memory utilization, rendering latency, and graphics pipeline performance.",
+                            "Designing automated benchmarking and data collection workflows to support cross-platform comparisons."
+                        ]}
+                        image="/images/youtubelogo.png"
+                        link="https://github.com/Boommook/mqp-shader-performance-agsl"
+                    />
                     <ExperienceCard
                         company="Black-I Robotics"
                         position="Software Engineer Intern"

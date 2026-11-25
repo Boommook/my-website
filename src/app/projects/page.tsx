@@ -9,11 +9,11 @@ import { ProjectInfoPopup } from "@/components/ProjectInfoPopup";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const FILTER_GROUPS = [
-  { label: "Languages", color: "bg-label-language", values: ["C#", "C++", "C", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS", "Git"] },
-  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development"] },
-  { label: "Software", color: "bg-label-software", values: ["Unreal Engine", "Unity", "Maya", "Blender", "ZBrush", "Solidworks"] },
-  { label: "Frameworks", color: "bg-label-framework", values: ["React", "Node.js", "Next.js"] },
-  { label: "Databases", color: "bg-label-database", values: ["MySQL", "PostgreSQL"] },
+  { label: "Languages", color: "bg-label-language", values: ["C#", "C++", "C", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS", "Git", "AGSL", "OpenGL ES"] },
+  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development", "Research"] },
+  { label: "Software", color: "bg-label-software", values: ["Unreal Engine", "Unity", "Maya", "Blender", "ZBrush", "Android Studio"] },
+  { label: "Frameworks", color: "bg-label-framework", values: ["React", "Node.js", "Next.js", "Android"] },
+  { label: "Databases", color: "bg-label-database", values: ["MySQL", "PostgreSQL", "MongoDB"] },
 ] as const;
 
 export default function ProjectsPage() {
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
               <DropdownMenuSeparator />
               {FILTER_GROUPS.map((group) => (
                 <DropdownMenuSub key={group.label}>
-                  <DropdownMenuSubTrigger className="p-1"><span className={`${group.color} rounded-md px-2 py-0.5 text-silver`}>{group.label}</span></DropdownMenuSubTrigger>
+                  <DropdownMenuSubTrigger className="p-1"><span className={`${group.color} rounded-md px-2 pt-1 pb-1.5 text-silver`}>{group.label}</span></DropdownMenuSubTrigger>
                   <DropdownMenuPortal>
                     <DropdownMenuSubContent>
                       {group.values.map((value) => (

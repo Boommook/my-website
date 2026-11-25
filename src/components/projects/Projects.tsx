@@ -4,6 +4,23 @@ import { ProjectProps } from "./Project"
 export type ProjectsType = Record<string, ProjectProps>
 
 export const Projects: ProjectsType = {
+    "Shader Performance Research": {
+        image: "/images/youtubelogo.png",
+        title: "Shader Performance Research",
+        labels: [
+            <ProjectLabel title="Research" color="bg-label-skill"/>,
+            <ProjectLabel title="AGSL" color="bg-label-language"/>,
+            <ProjectLabel title="OpenGL ES" color="bg-label-software"/>,
+        ],
+        filters: ["Research", "AGSL", "OpenGL ES", "Android"],
+        link: "https://github.com/Boommook/mqp-shader-performance-agsl",
+        role: "Undergraduate Researcher",
+        teamSize: 4,
+        duration: "August 2026 - Present",
+        reason: "YouTube-Sponsored Research - WPI MQP",
+        description: "Investigating the performance of shader-driven visual effects for mobile user interfaces in collaboration with YouTube. My work focuses on Android graphics, including implementing blur algorithms, comparing rendering APIs, optimizing GPU resource management, and developing automated benchmarks that evaluate rendering performance under realistic UI workloads.",
+        fill: false
+    },
     "BrewBuddy": {
         image: "/images/projects/brewbuddy.jpg",
         title: "BrewBuddy",

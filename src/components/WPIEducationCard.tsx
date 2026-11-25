@@ -19,8 +19,18 @@ function WPIEducationCard(){
                         <h3 className="text-gray text-sm md:text-[16px] mb-1 font-semibold">Coursework</h3>
                         <hr className="border-cyan border-2 w-[110%] mb-2 rounded-2xl"/>
                     </div>
-                    <p className="text-gray/80">Software Engineering, Object-Oriented Design, Technical Game Development,
-                    Intro to AI, Linear Algebra, Operating Systems, Discrete Math, Systems Engineering, HCI, Webware, Machine Learning, Database Systems</p>
+                    <div className="flex flex-col gap-2 pl-2">
+                        <div>
+                            <h3 className="text-gray text-sm md:text-[16px] mb-0 font-semibold">Graduate</h3>
+                            <p className="text-gray/80">Human-Computer Interaction, Computer Graphics, Machine Learning, Computer Networks</p>
+                        </div>
+                        <div>
+                            <h4 className="text-gray text-sm md:text-[16px] mb-0 font-semibold">Undergraduate</h4>
+                            <p className="text-gray/80">Software Engineering, Object-Oriented Design, Technical Game Development,
+                        Intro to AI, Linear Algebra, Operating Systems, Discrete Math, Systems Engineering, Webware, Database Systems</p>
+                        </div>
+
+                    </div>
                 </div>
                 <div className="flex justify-between gap-[4%]">
                     <div className="w-1/2">
