@@ -19,7 +19,7 @@ export const SkillLogo = ({ src, alt, large = false, onClick }: SkillLogoProps) 
                     "mb-1 inline-flex shrink-0 items-center justify-center border-0 bg-transparent p-0 hover:cursor-pointer",
                     large
                         ? "h-20 w-20 md:h-24 md:w-24"
-                        : "h-16 w-16 md:h-20 md:w-20",
+                        : "h-16",
                 )}
             >
                 <img src={src} alt={alt} className="h-full w-full object-contain" />

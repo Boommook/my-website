@@ -44,17 +44,13 @@ export const OtherTechLabels = () => {
                 <div className="flex flex-row gap-4">
                     <div className="flex flex-col md:flex-row gap-2 justify-center items-center md:items-end md:justify-end">
                         <TechLabel title="Git" link="https://en.wikipedia.org/wiki/Git" width={width} />
-                        <TechLabel title="Next.js" link="https://nextjs.org/" width={width} />
-                        <TechLabel title="Node.js" link="https://nodejs.org/en/" width={width} />
-                    </div>
-                    <div className="flex flex-col md:flex-row gap-2 justify-center items-center md:items-start">
-                        <TechLabel title="Express" link="https://expressjs.com/" width={width} />
-                        <TechLabel title="PostgreSQL" link="https://www.postgresql.org/" width={width} />
-                        <TechLabel title="MySQL" link="https://www.mysql.com/" width={width} />
+                        <TechLabel title="Linux" link="https://www.linux.org/" width={width} />
                         <TechLabel title="ROS 2" link="https://www.ros.org/" width={width} />
+                        <TechLabel title="Docker" link="https://www.docker.com/" width={width} />
                     </div>
+                    <TechLabel title="Android Studio" link="https://developer.android.com/studio" />
+
                 </div>
-                <TechLabel title="Linux" link="https://www.linux.org/" width={width} />
             </div>
         </>
     );

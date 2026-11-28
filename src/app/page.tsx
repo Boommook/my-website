@@ -12,9 +12,12 @@ const Route = () => {
         <h2 className="!text-left text-xl text-gray/90 sm:text-2xl">Computer Science and Interactive Media and Game Development Student</h2>
         <RevealText className="mt-8 text-xl text-gray/80" delay={0.2}>
           Welcome to my portfolio website!
-          <br />
-          I&apos;m Cole Bennett, a CS+IMGD major at WPI who dreams of applying my skills in computer science to design. Whether you&apos;re a potential employer, friend, family member, or a total stranger, please feel free to explore my site!
-        </RevealText>
+          I'm a Computer Science and Interactive Media & Game Development student at Worcester Polytechnic Institute, also pursuing a master's degree in Computer Science.
+          <div className="my-2"/>
+          I enjoy building software at the intersection of technology, design, and human interaction. My work spans mobile graphics research with YouTube, full-stack web development, interactive applications, and real-time visual effects in Unreal Engine.
+          <div className="my-2"/>
+          I'm particularly interested in creating intuitive, performant, and engaging digital experiences. 
+          </RevealText>
       </div>
       
       <div className="flex w-full flex-col justify-center items-stretch !bg-gray/5 py-12">

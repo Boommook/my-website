@@ -9,8 +9,8 @@ import { ProjectInfoPopup } from "@/components/ProjectInfoPopup";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const FILTER_GROUPS = [
-  { label: "Languages", color: "bg-label-language", values: ["C#", "C++", "C", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS", "Git", "AGSL", "OpenGL ES"] },
-  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development", "Research"] },
+  { label: "Languages", color: "bg-label-language", values: ["C#", "C++", "C", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS", "Git", "AGSL", "OpenGL ES", "WGSL", "WebGPU"] },
+  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development", "Research", "Shaders"] },
   { label: "Software", color: "bg-label-software", values: ["Unreal Engine", "Unity", "Maya", "Blender", "ZBrush", "Android Studio"] },
   { label: "Frameworks", color: "bg-label-framework", values: ["React", "Node.js", "Next.js", "Android"] },
   { label: "Databases", color: "bg-label-database", values: ["MySQL", "PostgreSQL", "MongoDB"] },
@@ -24,8 +24,8 @@ export default function ProjectsPage() {
   return (
     <div className="flex w-full flex-1 flex-col items-stretch">
       <ProjectInfoPopup />
-      <div className="mt-6 flex flex-col items-center gap-1 self-center">
-        <div className="flex items-center justify-center gap-1">
+      <div className="mt-12 flex flex-col items-center gap-1 self-center">
+        <div className="flex items-center justify-center mb-2">
           <h1 className="text-gray">Projects</h1>
           <DropdownMenu>
             <DropdownMenuTrigger aria-label={activeFilter ? `Filter projects. Current filter: ${activeFilter}` : "Filter projects"} className="flex h-12 w-12 items-center justify-center rounded-full p-3 hover:cursor-pointer hover:bg-cyan/5 hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tangerine">
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
           </DropdownMenu>
         </div>
         {activeFilter && <p className="text-sm text-gray/80" aria-live="polite">Showing: <span className="font-semibold text-cyan">{activeFilter}</span></p>}
-        <hr className="mb-4 w-60 rounded-2xl border-3 border-cyan" />
+        <hr className="mb-8 w-60 rounded-2xl border-3 border-cyan" />
       </div>
       <div className="mx-auto flex w-full max-w-7xl flex-1 justify-center px-4 pb-6 sm:px-6 lg:px-8">
         <div className="grid min-w-0 w-full grid-cols-1 content-center items-center gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">

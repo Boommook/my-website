@@ -5,6 +5,7 @@ import { ProjectInfo } from "./ProjectInfo";
 import { DriveVideoEmbed, isYoutubeUrl, YoutubeVideoEmbed } from "./VideoEmbed";
 import { ProjectLabels } from "./ProjectLabels";
 import { withBasePath } from "@/lib/paths";
+import { GithubIcon } from "@/components/icons/lucide-github";
 export type ProjectProps = {
   image: string;
   title: string;
@@ -12,6 +13,7 @@ export type ProjectProps = {
   description: string;
   filters: string[];
   link?: string;
+  githubLink?: string;
   role?: string;
   teamSize?: number;
   duration?: string;
@@ -104,6 +106,7 @@ export const Project = ({
   description,
   filters,
   link,
+  githubLink,
   role,
   teamSize,
   duration,
@@ -154,6 +157,7 @@ export const Project = ({
             />
           </div>
           <ProjectCardFooter title={title}>
+            {link && (  
             <a
               href={link ?? "#"}
               target="_blank"
@@ -169,6 +173,24 @@ export const Project = ({
                 Project
               </p>
             </a>
+            )}
+            {githubLink && (
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.stopPropagation()}
+                tabIndex={flipped && githubLink ? 0 : -1}
+                aria-label={`Open ${title} project on GitHub in a new tab`}
+                className="mx-1.5 flex w-fit items-center justify-center gap-2 rounded-md bg-cyan px-2 py-1 text-lg font-semibold text-silver transition-all duration-400 hover:bg-tangerine focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tangerine"
+              >
+                <GithubIcon className="w-5 text-gray" />
+                <p className="mb-0.5 flex items-center justify-center text-center text-silver">
+                  GitHub
+                </p>
+              </a>
+            )}  
           </ProjectCardFooter>
         </div>
       </div>
