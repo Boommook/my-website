@@ -14,7 +14,7 @@ const Route = () => {
           Welcome to my portfolio website!
           I'm a Computer Science and Interactive Media & Game Development student at Worcester Polytechnic Institute, also pursuing a master's degree in Computer Science.
           <div className="my-2"/>
-          I enjoy building software at the intersection of technology, design, and human interaction. My work spans mobile graphics research with YouTube, full-stack web development, interactive applications, and real-time visual effects in Unreal Engine.
+          I enjoy building software at the intersection of technology, design, and human interaction. My work spans mobile graphics research with YouTube, full-stack web development, interactive applications, and real-time visual effects.
           <div className="my-2"/>
           I'm particularly interested in creating intuitive, performant, and engaging digital experiences. 
           </RevealText>
