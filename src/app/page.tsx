@@ -24,7 +24,7 @@ const Route = () => {
         <div className="mx-auto flex w-full max-w-7xl flex-1 justify-center px-4 pb-4 sm:px-6 lg:px-8">
           <div className="grid min-w-0 w-full grid-cols-1 items-center justify-center gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {Object.keys(Projects).slice(0, 3).map((project) => (
-              <Project key={project} image={Projects[project].image} title={Projects[project].title} labels={Projects[project].labels} filters={Projects[project].filters} link={Projects[project].link} description={Projects[project].description} role={Projects[project].role} teamSize={Projects[project].teamSize} duration={Projects[project].duration} reason={Projects[project].reason} fill={Projects[project].fill} video={Projects[project].video} />
+              <Project key={project} image={Projects[project].image} title={Projects[project].title} labels={Projects[project].labels} filters={Projects[project].filters} link={Projects[project].link} githubLink={Projects[project].githubLink} description={Projects[project].description} role={Projects[project].role} teamSize={Projects[project].teamSize} duration={Projects[project].duration} reason={Projects[project].reason} fill={Projects[project].fill} video={Projects[project].video} />
             ))}
           </div>
         </div>
