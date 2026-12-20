@@ -37,7 +37,7 @@ export const NavBar = () => {
           <div className="flex items-center gap-4">
             <HoverCard openDelay={10} closeDelay={100}>
               <HoverCardTrigger asChild><Image src={withBasePath("/images/boommook-cyan.png")} width={80} height={56} alt="Boommook logo" className="hidden h-auto w-20 md:block" priority /></HoverCardTrigger>
-              <HoverCardContent className="ml-1 flex flex-col items-start gap-0.5 rounded-xl border-2 border-tangerine/30 p-2 shadow-lg"><h2 className="text-sm font-bold text-gray">Boommook</h2><p className="text-xs">This is my logo for my username and gamertag Boommook. I have used it since I created my first Minecraft account in 2012.</p></HoverCardContent>
+              <HoverCardContent className="ml-1 flex flex-col items-start gap-0.5 rounded-xl border-2 border-tangerine/30 p-2 shadow-lg"><h2 className="text-sm font-bold text-gray">Boommook</h2><p className="text-xs">This is my logo for my username and gamertag Boommook. I have used it since I created my first Minecraft account in 2012, so it holds a special place in my heart.</p></HoverCardContent>
             </HoverCard>
             <span className="text-xl text-cyan sm:text-2xl">Cole Bennett</span>
           </div>

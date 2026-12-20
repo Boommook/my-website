@@ -39,9 +39,9 @@ function WPIEducationCard(){
                             <hr className="border-cyan border-2 mb-2 w-[110%] rounded-2xl"/>
                         </div>
                         <ul className="list-disc pl-5 text-gray/80 text-sm md:text-[16px]">
-                            <li>Charles O. Thompson Scholar (2024)</li>
-                            <li>Member, Upsilon Pi Epsilon the Computer Science Honors Society</li>
-                            <li>Dean's List (all semesters)</li>
+                            <li>Charles O. Thompson Scholar<br/> <p className="italic">(2024)</p></li>
+                            <li>Dean's List <p className="italic">(All semesters)</p></li>
+                            <li>Upsilon Pi Epsilon the Computer Science Honors Society <br/><p className="italic">(2024 - Present)</p></li>
                         </ul>
                     </div>
                     <div className="w-1/2">
@@ -49,9 +49,9 @@ function WPIEducationCard(){
                             <h3 className="text-gray text-sm md:text-[16px] mb-1 font-semibold">Activities</h3>
                             <hr className="border-cyan border-2 mb-2 w-[110%] rounded-2xl"/>
                         </div>
-                        <ul className="list-disc pl-5 text-gray/80 text-sm md:text-[16px]">
-                            <li>PR Chair, Ultimate Frisbee Team</li>
-                            <li>Event Coordinator, Upsilon Pi Epsilon</li>
+                        <ul className="list-disc pl-2 text-gray/80 text-sm md:text-[16px]">
+                            <li>PR Chair, Ultimate Frisbee Team <p className="italic">(2025 & 2026)</p></li>
+                            <li>Event Coordinator, Upsilon Pi Epsilon <br/><p className="italic">(2026)</p></li>
                             <li>Member, Outing Club</li>
                             <li>Member, IMGD Colloquiums</li>
                         </ul>

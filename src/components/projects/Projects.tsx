@@ -34,10 +34,10 @@ export const Projects: ProjectsType = {
         filters: ["TypeScript", "React", "PostgreSQL", "Next.js", "Git", "Web Development"],
         link: "https://brewbuddy-ashen.vercel.app/",
         githubLink: "https://github.com/Boommook/brewbuddy",
-        role: "Lead Developer",
+        role: "Developer",
         teamSize: 1,
         duration: "3 months",
-        reason: "HCI Course & Personal Project",
+        reason: "Human Computer Interaction (CS 546) and Continued Personal Project",
         description: "BrewBuddy is a web application that allows users to track and manage their homebrewing process. I created the application for my graduate HCI course, however I have continued to work on it as a personal project and for personal use. The application was created with React, PostgreSQL, and Node.js.",
         fill: true
     },
@@ -54,8 +54,8 @@ export const Projects: ProjectsType = {
         link: "https://bossatron9000.itch.io/paranoia",
         githubLink: "https://github.com/Boommook/paranoia",
         teamSize: 6,
-        duration: "2 months (ongoing)",
-        reason: "Game Development Course (IMGD 4000)",
+        duration: "2 months",
+        reason: "Technical Game Development II (IMGD 4000)",
         description: "Developed a psychedelic experience game in Unreal Engine 5 as the technical lead of Psychedelic Camel Studios. My responsibilities include developing player controls, gameplay systems, and dynamic hallucination effects using custom materials, post-processing shaders, and Blueprints. These effects progressively distort the player's perception of their environment throughout the game.",
         fill: true
     },
@@ -72,7 +72,7 @@ export const Projects: ProjectsType = {
         role: "Graphics Programmer",
         teamSize: 1,
         duration: "2 months (ongoing)",
-        reason: "IMGD 4300 Coursework",
+        reason: "Graphics, Simulation, and Aesthetics (IMGD 4300)",
         description: "Developed a collection of interactive computer graphics projects using WebGPU, WGSL, and JavaScript. These projects explore real-time shader programming, GPU shaders, particle systems, procedural visual effects, and interactive simulations. Each project includes documentation and an interactive demonstration.",
         link: "/imgd_4300",
         fill: true
@@ -87,9 +87,9 @@ export const Projects: ProjectsType = {
         ],
         filters: ["Game Development", "C#", "Unity"],
         githubLink: "https://github.com/Boommook/Covid-Chase",
-        role: "Lead Developer",
+        role: "Developer",
         teamSize: 1,
-        duration: "1.5 years ongoing",
+        duration: "1.5 years",
         reason: "Personal Project",
         fill: true,
         description: "Covid Chase is a 2D, local-multiplayer, Covid-themed tag game created on Unity. The project began as a way for me to learn Unity and game development, as well as improve my programming skills, but evolved into much more. I began the game in May of 2024, and though it is playable, I am still working on it. Try it out by clicking the button below and following the instructions in the README!"
@@ -109,7 +109,7 @@ export const Projects: ProjectsType = {
         role: "Senior Lead Front-End Developer",
         teamSize: 10,
         duration: "2 months",
-        reason: "Software Engineering Course",
+        reason: "Software Engineering (CS 3733)",
         description: "Developed an application for the Mass General Brigham Hospital. The application featured hospital pathfinding, service request components, an employee forum, and calendar. The application was created with React, Express, PostgreSQL.",
         fill: true
     },
@@ -144,7 +144,7 @@ export const Projects: ProjectsType = {
         role: "Co-Developer",
         teamSize: 2,
         duration: "2 months",
-        reason: "Technical Game Development Course",
+        reason: "Technical Game Development I (IMGD 3000)",
         video: "https://youtu.be/U44Oi179s4c?si=bmhccmt7mINZBykS",
         description: "Followed the professor’s textbook to create his 2D game engine, Dragonfly, with C++ and SFML. Afterwards, I worked with a partner to use the engine to develop a tower defense game based on the mouse infestation of an apartment. The game features sprites made from text, a variety of traps, currency, and ramping intensity.",
         fill: true
@@ -195,7 +195,7 @@ export const Projects: ProjectsType = {
         role: "Software Engineer",
         teamSize: 6,
         duration: "2 months",
-        reason: "Webware Course Project for Osprey Software",
+        reason: "Webware (CS 4241)",
         description: "Worked for Osprey Software to develop a school benchmarking application. Our extensive application features both analytical and comparative dashboards to view KPIs, as well as benchmark forms to submit yearly data. The app is accompanied by multiple AI agents to enhance user experience and navigation."
     },
     "Spreadsheet App": {
@@ -211,7 +211,7 @@ export const Projects: ProjectsType = {
         role: "Object-Oriented Designer",
         teamSize: 1,
         duration: "2 months",
-        reason: "Object-Oriented Analysis & Design Course",
+        reason: "Object-Oriented Analysis & Design (CS 4233)",
         fill: true,
         description: "Built upon provided code to develop a functional spreadsheet application with a focus on object-oriented design. The spreadsheet implements design patterns such as composition, observer, and factory. Explore my Github repository for the spreadsheet to learn more!"
     },
@@ -228,7 +228,7 @@ export const Projects: ProjectsType = {
         role: "Modeler",
         teamSize: 1,
         duration: "1 month",
-        reason: "3D Modeling Course",
+        reason: "3D Modeling I (IMGD 2101)",
         fill: true,
         description: "I used ZBrush to 3D model and paint the character, 'Thorkell', from Vinland Saga in an A-pose for 3D Modeling I or AR/IMGD 2101 at WPI. This was a fairly simple project that took just a few weeks, but it was a good benchmark of my growth in 3D modeling. If you'd like to see more views of my model, click the button below!"
     },
@@ -244,7 +244,7 @@ export const Projects: ProjectsType = {
         role: "Project Manager",
         teamSize: 4,
         duration: "1 month",
-        reason: "Digital Game Design Course",
+        reason: "Digital Game Design (IMGD 2900)",
         description: "The Other Side is a strategic competitive board game to be played with 4 friends! I led my group of 4 as project lead to make this game in Digital Game Design I. We were limited to making the rules fit on the front and back of a page and able to be played with common school or home items. Making this game helped me develop my game development and design skills."
     }
 }
