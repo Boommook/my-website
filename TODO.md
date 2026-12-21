@@ -7,6 +7,5 @@
 - Add Job Discoverer (put low down)
 - Add Polar Plunge
 - Change MQP project card thumbnail
-- 
 
 # Misc

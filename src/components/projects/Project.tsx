@@ -1,5 +1,5 @@
 "use client";
-import { KeyboardEvent, ReactNode, useId, useState } from "react";
+import { KeyboardEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { ProjectInfo } from "./ProjectInfo";
 import { DriveVideoEmbed, isYoutubeUrl, YoutubeVideoEmbed } from "./VideoEmbed";
@@ -43,58 +43,192 @@ function ProjectCardFooter({
   );
 }
 
+function ProjectThumbnail({
+  image,
+  title,
+  fill,
+}: Pick<ProjectProps, "image" | "title" | "fill">) {
+  const imageSrc = withBasePath(image);
+
+  if (fill) {
+    return (
+      <img
+        src={imageSrc}
+        alt={title}
+        className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <>
+      <img
+        src={imageSrc}
+        alt=""
+        aria-hidden="true"
+        className="project-card-blur-bg absolute inset-0 h-full w-full object-cover opacity-60 blur-sm"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="relative z-10 flex h-full w-full items-center justify-center">
+        <img
+          src={imageSrc}
+          alt={title}
+          className="max-h-full max-w-full object-contain"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </>
+  );
+}
+
+const previewFadeMs = 300;
+
+function DriveHoverVideo({
+  url,
+  onLoad,
+}: {
+  url: string;
+  onLoad?: () => void;
+}) {
+  return (
+    <div className="absolute inset-0 z-10 overflow-hidden">
+      <div className="project-card-drive-scale absolute left-0 top-0 h-[200%] w-[200%] origin-top-left">
+        <DriveVideoEmbed
+          url={url}
+          autoplay
+          className="h-full w-full border-0"
+          onLoad={onLoad}
+        />
+      </div>
+      <div className="absolute top-14 right-0 bottom-0 left-0" />
+      <div className="absolute top-0 bottom-0 left-0 right-14" />
+    </div>
+  );
+}
+
 function ProjectCardFrontMedia({
   image,
   title,
   video,
   fill,
 }: Pick<ProjectProps, "image" | "title" | "video" | "fill">) {
-  const hasVideo = video !== undefined;
-  const imageSrc = withBasePath(image);
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [previewMounted, setPreviewMounted] = useState(false);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const hideTimerRef = useRef<number | null>(null);
+  const unmountTimerRef = useRef<number | null>(null);
+  const hoveringRef = useRef(false);
+  const previewReadyRef = useRef(false);
+  const hasVideo = Boolean(video);
+  const isDriveVideo = Boolean(video) && !isYoutubeUrl(video ?? "");
+
+  const clearHideTimer = () => {
+    if (hideTimerRef.current === null) return;
+    window.clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = null;
+  };
+
+  const clearUnmountTimer = () => {
+    if (unmountTimerRef.current === null) return;
+    window.clearTimeout(unmountTimerRef.current);
+    unmountTimerRef.current = null;
+  };
+
+  useEffect(() => () => {
+    clearHideTimer();
+    clearUnmountTimer();
+  }, []);
+
+  const revealPreview = () => {
+    if (!hoveringRef.current || !previewReadyRef.current) return;
+    setPreviewLoading(false);
+    setPreviewVisible(true);
+  };
+
+  const handlePreviewLoad = () => {
+    previewReadyRef.current = true;
+    revealPreview();
+  };
+
+  const showPreview = () => {
+    if (!hasVideo) return;
+    hoveringRef.current = true;
+    clearHideTimer();
+    clearUnmountTimer();
+    setPreviewMounted(true);
+    if (previewReadyRef.current) {
+      revealPreview();
+      return;
+    }
+    setPreviewLoading(true);
+  };
+
+  const hidePreview = (event: {
+    currentTarget: HTMLDivElement;
+    relatedTarget: EventTarget | null;
+  }) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && event.currentTarget.contains(next)) return;
+
+    clearHideTimer();
+    hideTimerRef.current = window.setTimeout(() => {
+      if (mediaRef.current?.matches(":hover")) return;
+      hoveringRef.current = false;
+      setPreviewLoading(false);
+      setPreviewVisible(false);
+      clearUnmountTimer();
+      unmountTimerRef.current = window.setTimeout(() => {
+        previewReadyRef.current = false;
+        setPreviewMounted(false);
+        unmountTimerRef.current = null;
+      }, previewFadeMs);
+    }, 120);
+  };
 
   return (
-    <div className={`relative ${mediaHeight} overflow-hidden bg-gray/30`}>
-      {hasVideo ? (
+    <div
+      ref={mediaRef}
+      className={`project-card-media relative ${mediaHeight} overflow-hidden bg-gray/30`}
+      onMouseEnter={showPreview}
+      onMouseLeave={hidePreview}
+    >
+      {hasVideo && previewMounted && video ? (
         isYoutubeUrl(video) ? (
-          <YoutubeVideoEmbed
-            link={video}
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <DriveVideoEmbed
-            url={video}
-            className="absolute inset-0 h-full w-full"
-          />
-        )
-      ) : fill ? (
-        <img
-          src={imageSrc}
-          alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <>
-          <img
-            src={imageSrc}
-            alt=""
-            aria-hidden="true"
-            className="project-card-blur-bg absolute inset-0 h-full w-full object-cover opacity-60 blur-sm"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="relative z-10 flex h-full w-full items-center justify-center">
-            <img
-              src={imageSrc}
-              alt={title}
-              className="max-h-full max-w-full object-contain"
-              loading="lazy"
-              decoding="async"
+          <div className="pointer-events-none absolute inset-0 z-10">
+            <YoutubeVideoEmbed
+              link={video}
+              autoplay
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              onLoad={handlePreviewLoad}
             />
           </div>
-        </>
-      )}
+        ) : isDriveVideo ? (
+          <DriveHoverVideo url={video} onLoad={handlePreviewLoad} />
+        ) : null
+      ) : null}
+      <div
+        className={`absolute inset-0 z-20 transition-opacity duration-300 motion-reduce:transition-none ${
+          previewVisible ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
+        <ProjectThumbnail image={image} title={title} fill={fill} />
+      </div>
+      {previewLoading ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-30 flex items-start justify-start mt-4 ml-4 "
+          role="status"
+          aria-live="polite"
+        >
+          <p className="rounded-lg border-2 border-cyan/40 bg-white/90 px-3 py-1.5 text-sm font-semibold text-#fff shadow-md">
+            Loading video...
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -131,14 +265,17 @@ export const Project = ({
       tabIndex={0}
       aria-controls={detailsId}
       aria-label={`${title} project card. ${flipped ? "Details shown" : "Press Enter or Space to show details"}.`}
-      onClick={toggle}
+      onClick={(event) => {
+        if (event.target instanceof HTMLIFrameElement) return;
+        toggle();
+      }}
       onKeyDown={onKeyDown}
     >
       <div
         className={`project-card-flip relative w-full hover:shadow-lg transition-transform duration-700 ease-in-out ${
           flipped ? "is-flipped" : ""
         }`}
-      >
+      > 
         <div className={cardShell}>
           <ProjectCardFrontMedia image={image} title={title} video={video} fill={fill} />
           <ProjectCardFooter title={title}>

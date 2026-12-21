@@ -272,6 +272,15 @@
   transform: translate3d(0, 0, 0) scale(1.1);
 }
 
+.project-card-media {
+  clip-path: inset(0);
+}
+
+.project-card-drive-scale {
+  -webkit-transform: scale(0.5);
+  transform: scale(0.5);
+}
+
 .shine {
   background-color: #303841;
   background-image: radial-gradient(

@@ -57,6 +57,7 @@ export const Projects: ProjectsType = {
         duration: "2 months",
         reason: "Technical Game Development II (IMGD 4000)",
         description: "Developed a psychedelic experience game in Unreal Engine 5 as the technical lead of Psychedelic Camel Studios. My responsibilities include developing player controls, gameplay systems, and dynamic hallucination effects using custom materials, post-processing shaders, and Blueprints. These effects progressively distort the player's perception of their environment throughout the game.",
+        video: "https://drive.google.com/file/d/1vhBdIqEZoTch9ad0EaWPlSZk3cZnJPvn/view?resourcekey",
         fill: true
     },
     "Creative GPU Programming": {
