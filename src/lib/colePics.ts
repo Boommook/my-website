@@ -13,7 +13,7 @@ const IMAGE_EXTENSIONS = new Set([
 const FIRST_IMAGE = "cole_portrait.jpg";
 
 export function getColePics(): string[] {
-  const dir = path.join(process.cwd(), "public", "images", "cole-pics");
+  const dir = "public/images/cole-pics";
 
   if (!fs.existsSync(dir)) {
     return [];

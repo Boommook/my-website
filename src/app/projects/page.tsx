@@ -10,7 +10,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 
 const FILTER_GROUPS = [
   { label: "Languages", color: "bg-label-language", values: ["C#", "C++", "C", "TypeScript", "JavaScript", "Python", "Java", "SQL", "HTML", "CSS", "Git", "AGSL", "OpenGL ES", "WGSL", "WebGPU"] },
-  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development", "Research", "Shaders"] },
+  { label: "Skills", color: "bg-label-skill", values: ["Game Development", "Leadership", "3D Modeling", "3D Painting", "Web Development", "Research", "Shaders", "Computer Graphics", "Computer Networks"] },
   { label: "Software", color: "bg-label-software", values: ["Unreal Engine", "Unity", "Maya", "Blender", "ZBrush", "Android Studio"] },
   { label: "Frameworks", color: "bg-label-framework", values: ["React", "Node.js", "Next.js", "Android"] },
   { label: "Databases", color: "bg-label-database", values: ["MySQL", "PostgreSQL", "MongoDB"] },

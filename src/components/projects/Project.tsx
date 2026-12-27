@@ -1,6 +1,6 @@
 "use client";
 import { KeyboardEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
-import { SquareArrowOutUpRight } from "lucide-react";
+import { LoaderCircle, SquareArrowOutUpRight } from "lucide-react";
 import { ProjectInfo } from "./ProjectInfo";
 import { DriveVideoEmbed, isYoutubeUrl, YoutubeVideoEmbed } from "./VideoEmbed";
 import { ProjectLabels } from "./ProjectLabels";
@@ -212,7 +212,7 @@ function ProjectCardFrontMedia({
         ) : null
       ) : null}
       <div
-        className={`absolute inset-0 z-20 transition-opacity duration-300 motion-reduce:transition-none ${
+        className={`absolute inset-0 z-20 transition-opacity duration-300 ${
           previewVisible ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
@@ -224,7 +224,11 @@ function ProjectCardFrontMedia({
           role="status"
           aria-live="polite"
         >
-          <p className="rounded-lg border-2 border-cyan/40 bg-white/90 px-3 py-1.5 text-sm font-semibold text-#fff shadow-md">
+          <p className="flex items-center gap-2 rounded-lg border-2 border-cyan/40 bg-white/90 px-3 py-1.5 text-sm font-semibold text-#fff shadow-md">
+            <LoaderCircle
+              className="h-4 w-4 shrink-0 animate-spin text-cyan"
+              aria-hidden="true"
+            />
             Loading video...
           </p>
         </div>
@@ -251,12 +255,6 @@ export const Project = ({
   const [flipped, setFlipped] = useState(false);
   const detailsId = useId();
   const toggle = () => setFlipped((value) => !value);
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggle();
-    }
-  };
 
   return (
     <div
@@ -265,11 +263,7 @@ export const Project = ({
       tabIndex={0}
       aria-controls={detailsId}
       aria-label={`${title} project card. ${flipped ? "Details shown" : "Press Enter or Space to show details"}.`}
-      onClick={(event) => {
-        if (event.target instanceof HTMLIFrameElement) return;
-        toggle();
-      }}
-      onKeyDown={onKeyDown}
+      onClick={() => toggle()}
     >
       <div
         className={`project-card-flip relative w-full hover:shadow-lg transition-transform duration-700 ease-in-out ${

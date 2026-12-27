@@ -3,12 +3,10 @@ import { TechLabel } from "./TechnologyLabel";
 
 const OTHER_TECH_LABELS = [
     { title: "Git", link: "https://en.wikipedia.org/wiki/Git" },
-    { title: "Next.js", link: "https://nextjs.org/" },
-    { title: "Node.js", link: "https://nodejs.org/en/" },
-    { title: "Express", link: "https://expressjs.com/" },
-    { title: "PostgreSQL", link: "https://www.postgresql.org/" },
-    { title: "MySQL", link: "https://www.mysql.com/" },
     { title: "Linux", link: "https://www.linux.org/" },
+    { title: "ROS 2", link: "https://www.ros.org/" },
+    { title: "Docker", link: "https://www.docker.com/" },
+    { title: "Android Studio", link: "https://developer.android.com/studio" },
 ] as const;
 
 export const OtherTechLabels = () => {
@@ -18,12 +16,39 @@ export const OtherTechLabels = () => {
     useLayoutEffect(() => {
         const el = measureRef.current;
         if (!el) return;
-        const labels = el.querySelectorAll<HTMLElement>("[data-tech-label]");
-        let max = 0;
-        labels.forEach((node) => {
-            max = Math.max(max, node.offsetWidth);
+
+        const updateMaxWidth = () => {
+            const labels = el.querySelectorAll<HTMLElement>("[data-tech-label]");
+            let max = 0;
+            labels.forEach((node) => {
+                max = Math.max(max, Math.ceil(node.getBoundingClientRect().width));
+            });
+            setMaxWidth((prev) => (prev === max ? prev : max));
+        };
+
+        updateMaxWidth();
+
+        const resizeObserver = new ResizeObserver(updateMaxWidth);
+        resizeObserver.observe(el);
+        el.querySelectorAll<HTMLElement>("[data-tech-label]").forEach((node) => {
+            resizeObserver.observe(node);
         });
-        setMaxWidth(max);
+
+        const mediaQuery = window.matchMedia("(min-width: 768px)");
+        mediaQuery.addEventListener("change", updateMaxWidth);
+        window.addEventListener("resize", updateMaxWidth);
+
+        let cancelled = false;
+        document.fonts?.ready.then(() => {
+            if (!cancelled) updateMaxWidth();
+        });
+
+        return () => {
+            cancelled = true;
+            resizeObserver.disconnect();
+            mediaQuery.removeEventListener("change", updateMaxWidth);
+            window.removeEventListener("resize", updateMaxWidth);
+        };
     }, []);
 
     const width = maxWidth ?? undefined;
@@ -33,7 +58,7 @@ export const OtherTechLabels = () => {
             {/* Hidden row used only to measure the widest label */}
             <div
                 ref={measureRef}
-                className="absolute opacity-0 pointer-events-none inline-flex flex-wrap"
+                className="absolute opacity-0 pointer-events-none inline-flex flex-nowrap w-max"
                 aria-hidden
             >
                 {OTHER_TECH_LABELS.map(({ title, link }) => (
@@ -41,16 +66,11 @@ export const OtherTechLabels = () => {
                 ))}
             </div>
             <div className="flex justify-center items-center gap-4 flex-col md:flex-row">
-                <div className="flex flex-row gap-4">
                     <div className="flex flex-col md:flex-row gap-2 justify-center items-center md:items-end md:justify-end">
-                        <TechLabel title="Git" link="https://en.wikipedia.org/wiki/Git" width={width} />
-                        <TechLabel title="Linux" link="https://www.linux.org/" width={width} />
-                        <TechLabel title="ROS 2" link="https://www.ros.org/" width={width} />
-                        <TechLabel title="Docker" link="https://www.docker.com/" width={width} />
+                        {OTHER_TECH_LABELS.map(({ title, link }) => (
+                            <TechLabel key={title} title={title} link={link} width={width} />
+                        ))}
                     </div>
-                    <TechLabel title="Android Studio" link="https://developer.android.com/studio" />
-
-                </div>
             </div>
         </>
     );

@@ -12,7 +12,7 @@ export const Projects: ProjectsType = {
             <ProjectLabel title="AGSL" color="bg-label-language"/>,
             <ProjectLabel title="OpenGL ES" color="bg-label-software"/>,
         ],
-        filters: ["Research", "AGSL", "OpenGL ES", "Android", "Shaders"],
+        filters: ["Research", "AGSL", "OpenGL ES", "Android", "Shaders", "Computer Graphics"],
         githubLink: "https://github.com/Boommook/mqp-shader-performance-agsl",
         role: "Undergraduate Researcher",
         teamSize: 4,
@@ -37,7 +37,7 @@ export const Projects: ProjectsType = {
         role: "Developer",
         teamSize: 1,
         duration: "3 months",
-        reason: "Human Computer Interaction (CS 546) and Continued Personal Project",
+        reason: "Graduate Human Computer Interaction \n (CS 546) and Continued Personal Project",
         description: "BrewBuddy is a web application that allows users to track and manage their homebrewing process. I created the application for my graduate HCI course, however I have continued to work on it as a personal project and for personal use. The application was created with React, PostgreSQL, and Node.js.",
         fill: true
     },
@@ -55,7 +55,7 @@ export const Projects: ProjectsType = {
         githubLink: "https://github.com/Boommook/paranoia",
         teamSize: 6,
         duration: "2 months",
-        reason: "Technical Game Development II (IMGD 4000)",
+        reason: "Technical Game Development II \n(IMGD 4000)",
         description: "Developed a psychedelic experience game in Unreal Engine 5 as the technical lead of Psychedelic Camel Studios. My responsibilities include developing player controls, gameplay systems, and dynamic hallucination effects using custom materials, post-processing shaders, and Blueprints. These effects progressively distort the player's perception of their environment throughout the game.",
         video: "https://drive.google.com/file/d/1vhBdIqEZoTch9ad0EaWPlSZk3cZnJPvn/view?resourcekey",
         fill: true
@@ -73,7 +73,7 @@ export const Projects: ProjectsType = {
         role: "Graphics Programmer",
         teamSize: 1,
         duration: "2 months (ongoing)",
-        reason: "Graphics, Simulation, and Aesthetics (IMGD 4300)",
+        reason: "Graphics, Simulation, and Aesthetics \n(IMGD 4300)",
         description: "Developed a collection of interactive computer graphics projects using WebGPU, WGSL, and JavaScript. These projects explore real-time shader programming, GPU shaders, particle systems, procedural visual effects, and interactive simulations. Each project includes documentation and an interactive demonstration.",
         link: "/imgd_4300",
         fill: true
@@ -112,6 +112,23 @@ export const Projects: ProjectsType = {
         duration: "2 months",
         reason: "Software Engineering (CS 3733)",
         description: "Developed an application for the Mass General Brigham Hospital. The application featured hospital pathfinding, service request components, an employee forum, and calendar. The application was created with React, Express, PostgreSQL.",
+        fill: true
+    },
+    "Network Path Analyzer": {
+        image: "/images/projects/network_path_analyzer.png",
+        title: "Network Path Analyzer",
+        labels: [
+            <ProjectLabel title="Computer Networks" color="bg-label-skill"/>,
+            <ProjectLabel title="Python" color="bg-label-language"/>,
+            <ProjectLabel title="Research" color="bg-label-skill"/>,
+        ],
+        filters: ["Computer Networks", "Python", "Research"],
+        githubLink: "https://github.com/Boommook/network-path-analyzer",
+        role: "Developer & Researcher",
+        teamSize: 1,
+        duration: "1 month",
+        reason: "Graduate Computer Networks (CS 513)",
+        description: "Developed a cross-platform (Windows and Linux) network analysis tool in Python for my graduate Computer Networks course. The tool automates the collection, analysis, and visualization of network performance metrics, including round-trip latency, packet loss, and routing paths. Check out the repository to find my report and instructions to run the project.",
         fill: true
     },
     "Memory of Nations Interactive Map": {

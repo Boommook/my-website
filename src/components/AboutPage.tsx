@@ -19,9 +19,9 @@ const AboutPage: FC<AboutPageProps> = ({ images }) => {
         <div className="flex flex-col w-full">
             <div className="flex flex-col w-full">
                     <h1 className="mt-12 mb-2 text-gray">About Me</h1>
-                    <hr className="border-cyan border-3 mb-0 w-60 rounded-2xl mx-auto"/>
+                    <hr className="border-cyan border-3 mb-4! lg:mb-0 w-60 rounded-2xl mx-auto"/>
                 </div>
-            <div className="flex justify-center items-center flex-col md:flex-row mx-10 md:mx-30 gap-2 md:gap-8">
+            <div className="flex justify-center items-center flex-col lg:flex-row mx-10 md:mx-30 gap-2 md:gap-8">
                 <ColePicsCarousel images={images} />
                 <RevealText className="mb-4 md:mb-0 w-full min-w-0 text-dark-turquoise" delay={0.15}>
                     Hello! I am Nicholas &quot;Cole&quot; Bennett!
@@ -50,7 +50,7 @@ const AboutPage: FC<AboutPageProps> = ({ images }) => {
                 <div className="flex flex-col justify-center items-center gap-12">
                     <div className="flex flex-col justify-center items-center gap-4">
                         <h1 className="text-2xl font-semibold">Programming Languages</h1>
-                        <div className="flex flex-wrap justify-center items-center gap-5 md:gap-10 gap-y-2! px-4 max-w-3xl">
+                        <div className="flex flex-wrap justify-center items-center gap-5 md:gap-10 gap-y-2! px-4 max-w-5xl">
                                 <SkillLogo src={withBasePath("/images/skills/clogo.png")} alt="C" onClick={() => window.open("https://en.wikipedia.org/wiki/C_(programming_language)", "_blank")}/>
                                 <SkillLogo src={withBasePath("/images/skills/c++logo.png")} alt="C++" onClick={() => window.open("https://en.wikipedia.org/wiki/C%2B%2B", "_blank")}/>
                                 <SkillLogo src={withBasePath("/images/skills/csharplogo.png")} alt="C#" onClick={() => window.open("https://en.wikipedia.org/wiki/C_Sharp_(programming_language)", "_blank")}/>
@@ -82,7 +82,7 @@ const AboutPage: FC<AboutPageProps> = ({ images }) => {
 
                     <div className="flex flex-col justify-center items-center gap-4">
                         <h1 className="text-2xl font-semibold">Graphics Programming Languages</h1>
-                        <div className="flex flex-wrap justify-center items-center gap-5 md:gap-10 px-4 max-w-3xl">
+                        <div className="flex flex-wrap justify-center items-center gap-2 md:gap-4">
                             <TechLabel title="WGSL" link="https://www.w3.org/TR/WGSL/" />
                             <TechLabel title="WebGPU" link="https://webgpu.org/" />
                             <TechLabel title="OpenGL ES" link="https://www.khronos.org/opengles/" />
@@ -102,14 +102,14 @@ const AboutPage: FC<AboutPageProps> = ({ images }) => {
 
                     <div className="flex flex-col justify-center items-center gap-4">
                         <h1 className="text-2xl font-semibold">Other Technologies</h1>
-                    <OtherTechLabels />
+                        <OtherTechLabels />
                 </div>
                 </div>
 
                 
 
             </div>
-            <div className="flex justify-center flex-col md:flex-row py-4 gap-[6%] mb-8">
+            <div className="flex justify-center flex-col md:flex-row py-4 gap-[4%] mb-8">
                 <div className="flex flex-col justify-start items-center">
                     <h1 className="mt-6 mb-2 text-gray">Education</h1>
                     <hr className="border-cyan border-3 mb-8 w-60 rounded-2xl mx-auto"/>

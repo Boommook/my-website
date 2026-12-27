@@ -13,7 +13,7 @@ export const ProjectInfo = ({ role, teamSize, duration, reason, description }: P
             <div className="flex min-w-0 gap-x-1"><h3 className="shrink-0 font-semibold">Role: </h3> <p className="min-w-0 break-words">{role}</p></div>
             <div className="flex min-w-0 gap-x-1"><h3 className="shrink-0 font-semibold">Team Size: </h3> <p className="min-w-0 break-words">{teamSize}</p></div>
             <div className="flex min-w-0 gap-x-1"><h3 className="shrink-0 font-semibold">Duration: </h3> <p className="min-w-0 break-words">{duration}</p></div>
-            <div className="flex min-w-0 gap-x-1"><h3 className="shrink-0 font-semibold">Reason: </h3> <p className="min-w-0 break-words">{reason}</p></div>
+            <div className="flex min-w-0 gap-x-1"><h3 className="shrink-0 font-semibold">Reason: </h3> <p className="min-w-0 break-words whitespace-pre-line">{reason}</p></div>
             <hr className="border-gray/50 my-1" />
 
             <div

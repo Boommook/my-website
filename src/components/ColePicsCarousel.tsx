@@ -24,16 +24,6 @@ export function ColePicsCarousel({ images }: ColePicsCarouselProps) {
       stopOnMouseEnter: true,
     })
   );
-  const [allowAutoplay, setAllowAutoplay] = React.useState(false);
-
-  React.useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setAllowAutoplay(!media.matches && images.length > 1);
-
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [images.length]);
 
   if (images.length === 0) {
     return null;
@@ -44,7 +34,6 @@ export function ColePicsCarousel({ images }: ColePicsCarouselProps) {
   return (
     <Carousel
       opts={{ loop: showControls, align: "start" }}
-      plugins={allowAutoplay ? [autoplay.current] : undefined}
       className="my-6 w-75 shrink-0 md:my-10"
       aria-label="Photos of Cole"
     >
@@ -61,8 +50,8 @@ export function ColePicsCarousel({ images }: ColePicsCarouselProps) {
       </CarouselContent>
       {showControls && (
         <>
-          <CarouselPrevious className="left-2 border-cyan bg-silver/90 text-gray hover:cursor-pointer hover:bg-silver" />
-          <CarouselNext className="right-2 border-cyan bg-silver/90 text-gray hover:cursor-pointer hover:bg-silver" />
+          <CarouselPrevious className="left-2 top-1/2 border-cyan bg-silver/65 text-gray hover:cursor-pointer hover:bg-silver" />
+          <CarouselNext className="right-2 top-1/2 border-cyan bg-silver/65 text-gray hover:cursor-pointer hover:bg-silver" />
         </>
       )}
     </Carousel>
